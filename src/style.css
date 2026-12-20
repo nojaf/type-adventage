@@ -6,6 +6,28 @@
   and used only in the picked-type zone.
 */
 
+/*
+  Only the Latin subsets, not fontsource's index.css: the bundler inlines every
+  font it finds as a data URL, and the app shows no other characters.
+*/
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
 :root {
   --ink: #0e1116;
   --slate: #161b23;

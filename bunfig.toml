@@ -1,0 +1,12 @@
+[fmt]
+printWidth = 80
+ignorePatterns = ["dist/**"]
+
+[lint]
+# Also turns on typescript-eslint's recommended rules that need types.
+typeAware = true
+plugins = ["@nojaf/oxlint-plugin-annotate-non-primitives"]
+ignorePatterns = ["dist/**"]
+
+[lint.rules]
+"nojaf/annotate-non-primitives" = "error"

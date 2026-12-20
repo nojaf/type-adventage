@@ -4,13 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 6001",
-    "build": "bun check && vite build",
-    "preview": "vite preview",
+    "dev": "bun --hot scripts/dev.ts",
+    "build": "bun check && bun scripts/build.ts",
+    "preview": "bun scripts/preview.ts",
     "test": "bun test",
-    "typecheck": "bun check",
-    "lint": "oxlint",
-    "ci": "bun fmt --check && bun run lint && bun run typecheck && bun test",
+    "ci": "bun fmt --check && bun lint --max-warnings=0 && bun check && bun test",
     "icons": "bun run scripts/make-icons.ts"
   },
   "dependencies": {
@@ -20,11 +18,6 @@
   "devDependencies": {
     "@nojaf/oxlint-plugin-annotate-non-primitives": "^0.1.1",
     "@types/bun": "^1.4.5",
-    "oxlint": "^1.95.0",
-    "oxlint-tsgolint": "^7.0.2008",
-    "sharp": "^0.35.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vite-plugin-pwa": "^2.0.0"
+    "sharp": "^0.35.5"
   }
 }

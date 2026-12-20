@@ -1,6 +1,3 @@
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/archivo";
-import "./style.css";
 import { appMark, chevron, typeIcon } from "./icons.ts";
 import {
   GENERATION_LABEL,
@@ -367,3 +364,9 @@ function toggleType(id: TypeId) {
 }
 
 render();
+
+// The dev server has no service worker; `import.meta.hot` only exists there.
+if (!import.meta.hot && "serviceWorker" in navigator) {
+  // Failing to register only costs offline use; the app itself still works.
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}

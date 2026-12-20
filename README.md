@@ -14,23 +14,24 @@ bun install
 bun dev
 ```
 
-Then open the printed URL. On a phone, use `bun dev --host` and browse to your
-machine's LAN address.
+Then open http://localhost:6001 in a browser. From a phone on the same network,
+use port 6001 on your machine's LAN address.
 
-| Command           | What it does                          |
-| ----------------- | ------------------------------------- |
-| `bun install`     | Install dependencies                  |
-| `bun dev`         | Dev server with hot reload            |
-| `bun run build`   | Type-check and build to `dist/`       |
-| `bun run preview` | Serve the built `dist/` locally       |
-| `bun fmt`         | Format everything                     |
-| `bun lint`        | Type-aware lint with oxlint           |
-| `bun check`       | Type-check                            |
-| `bun run ci`      | Format check, lint, type-check, test  |
-| `bun run icons`   | Regenerate the app icons in `public/` |
+| Command           | What it does                               |
+| ----------------- | ------------------------------------------ |
+| `bun install`     | Install dependencies                       |
+| `bun dev`         | Dev server with hot reload                 |
+| `bun run build`   | Type-check and build to `dist/`            |
+| `bun run preview` | Serve `dist/` with the service worker live |
+| `bun fmt`         | Format everything                          |
+| `bun lint`        | Type-aware lint, rules in `bunfig.toml`    |
+| `bun check`       | Type-check                                 |
+| `bun run ci`      | Format check, lint, type-check, test       |
+| `bun run icons`   | Regenerate the app icons in `src/icons/`   |
 
-The service worker is disabled in dev. To exercise the offline behaviour, run
-`bun run build && bun run preview`.
+The dev server has no service worker. To exercise the offline behaviour, run
+`bun run build && bun run preview` and open
+http://localhost:6002/type-adventage/ in a browser.
 
 ## Deploying
 
@@ -39,10 +40,9 @@ Pushing to `main` builds and publishes to GitHub Pages via
 
 **Settings → Pages → Build and deployment → Source: GitHub Actions**
 
-The workflow passes `BASE_PATH=/<repo-name>/` to the build, so the asset URLs
-and the service worker scope match wherever the repo ends up. Nothing to edit if
-you rename the repo. For a user or org site (`<user>.github.io`), drop the
-`BASE_PATH` env block from the workflow so the base stays `/`.
+Every URL in `dist/` is relative, so the same build works under `/<repo-name>/`
+and at the root of a site. The installed app is identified by its address,
+though, so after renaming the repo, phones have to install it again.
 
 ## How it works
 
@@ -55,6 +55,9 @@ you rename the repo. For a user or org site (`<user>.github.io`), drop the
   out with `fill-rule="evenodd"` rather than painted a second colour, which
   would disappear against one of the two.
 - `src/main.ts` — state, rendering, and event delegation. No framework.
+- `src/sw.ts` — the service worker. It precaches every file in `dist/`, and
+  `scripts/build.ts` fills in that list and a content hash, so each deploy gets
+  a new cache and installed phones update by themselves.
 
 ### Narrow screens
 

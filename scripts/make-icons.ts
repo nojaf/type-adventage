@@ -24,7 +24,7 @@ const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" 
   <rect width="512" height="512" fill="${BG}"/>${MARK}
 </svg>`;
 
-const OUT: string = new URL("../public/", import.meta.url).pathname;
+const OUT: string = new URL("../src/icons/", import.meta.url).pathname;
 
 await mkdir(OUT, { recursive: true });
 await writeFile(`${OUT}icon.svg`, rounded);
@@ -39,11 +39,10 @@ const jobs: Array<[string, string, number]> = [
 for (const [name, svg, size] of jobs) {
   // Sequential on purpose: this is a one-off build script and the log below
   // is only readable if the files are written in the order listed.
-  // oxlint-disable-next-line no-await-in-loop
   await sharp(Buffer.from(svg))
     .resize(size, size)
     .png()
     .toFile(`${OUT}${name}`);
-  console.log(`wrote public/${name}`);
+  console.log(`wrote src/icons/${name}`);
 }
-console.log("wrote public/icon.svg");
+console.log("wrote src/icons/icon.svg");
